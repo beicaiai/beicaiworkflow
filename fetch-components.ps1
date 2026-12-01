@@ -131,6 +131,18 @@ $COMPONENTS = [ordered]@{
                Note='shrink-anything -> tools/shrink-anything.zip(上游 0.1.1)' }
         )
     }
+
+    'ida' = @{
+        ReleaseUrl  = 'https://github.com/beicaiai/ida-workflow-engine/releases/download/v1.0/IDA.zip'
+        ReleaseSha  = '21c6a5ff0483c6d0684eddfa2190fa1eb4892b7a5d338d352da9f25104b85a02'
+        ReleaseSize = 1767483718
+        ExtractTo   = 'IDA'
+        Upstream    = @(
+            @{ Url='https://hex-rays.com/ida-pro'
+               Sha=''
+               Note='官方商业软件页面(需自行授权);本仓库 Release 为便携整合版' }
+        )
+    }
 }
 
 # ─────────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-# beicaiworkflow
+﻿# beicaiworkflow
 
 > **一个能拷走的逆向工程工作台。** 把 REA、Ghidra、IDA、JADX、Craft、Rust、Safe、Fast、Shrink 这九个工具，编成一条有门禁、有证据、可回滚的六阶段流水线——复制到任意 Windows x64 机器，双击一次部署脚本，全部就位。
 
@@ -115,7 +115,7 @@
 
 **B. 手动下载** — 见 **[组件下载指南](docs/组件下载指南.md)**（含全部官方 URL + SHA256 + 目录形态）
 
-也可直接下本仓库 Release 的 5 个预打包 zip：
+也可直接下本仓库 Release 的 5 个预打包 zip + IDA 独立仓库：
 **[⬇ 下载组件包 · Components](https://github.com/beicaiai/beicaiworkflow/releases/tag/components)** — 共 831 MB
 
 | 文件 | 解压到 | 内容 | 来源 |
@@ -125,12 +125,13 @@
 | `jadx.zip` | `jadx/` | `jadx-headless-mcp-0.7.1-all.jar` | 上游 release |
 | `npm-pkgs.zip` | `npm-pkgs/` | `rea-agents-6.10.1.tgz`、`bla-agents-3.7.0.tgz` | 上游 npm |
 | `tools.zip` | `tools/` | 5 个工具的 Windows x64 官方 zip 原件 | 各工具官方 release |
+| `IDA.zip` | `IDA/` | IDA Pro 9.4 便携版（[独立仓库](https://github.com/beicaiai/ida-workflow-engine)） | [ida-workflow-engine Release](https://github.com/beicaiai/ida-workflow-engine/releases/tag/v1.0) |
 
-**IDA Pro 不在其中** —— 见下节。
+**IDA Pro 不在 components Release 里 —— 它有独立仓库与独立 Release**，见下节。
 
 #### 关于 IDA Pro
 
-IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**。但它是**可选**的，不是必需件。
+IDA Pro 9.4 便携版已发布为独立项目 [beicaiai/ida-workflow-engine](https://github.com/beicaiai/ida-workflow-engine)。它是**可选**的，不是必需件。
 
 **没有 IDA，这套工作流功能完整。** 具体影响只有一条：
 
@@ -144,15 +145,19 @@ IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**�
 
 ##### 怎么拿到 IDA
 
-Hex-Rays 官方提供三个版本，按用途选：
+**一键获取（推荐，给 agent 的标准做法）**：
 
-| 版本 | 授权范围 | 反编译器 | 获取方式 |
-|---|---|---|---|
-| **IDA Free** | 非商业用途 | 有限（云反编译，x86/x64） | <https://hex-rays.com/ida-free> — 注册账号即可免费下载 |
-| **IDA Home** | 个人非商业 | 完整 | <https://hex-rays.com/ida-home> — 订阅制 |
-| **IDA Pro** | 商业 | 完整 | <https://hex-rays.com/ida-pro> — 联系销售或在线购买 |
+```powershell
+.\fetch-components.ps1 -Only ida
+# 下载 IDA.zip (1,685.6 MB) -> SHA256 校验 -> 解压到 beicaiworkflow/IDA/
+# SHA256: 21c6a5ff0483c6d0684eddfa2190fa1eb4892b7a5d338d352da9f25104b85a02
+```
 
-下载后是安装程序，装完把安装目录整体复制到 `IDA/IDA_Pro_9.4_CN/`（确保 `ida.exe` 就在这一层），重跑 `一键部署.bat` 即可自动识别。
+**手动下载**：
+
+<https://github.com/beicaiai/ida-workflow-engine/releases/download/v1.0/IDA.zip>
+
+解压到 beicaiworkflow 包根目录，得到 `IDA/IDA_Pro_9.4_CN/`（确保 `ida.exe` 就在这一层），重跑 `一键部署.bat` 即自动识别。
 
 > **版本说明**：本项目在 IDA Pro 9.4 上验证。IDA Free / Home 的目录结构与插件 API 与 Pro 有差异，`ida-pro-mcp` 插件未必能直接加载 —— 若用免费版遇到 MCP 起不来，属预期行为，用 Ghidra 即可。
 
@@ -160,7 +165,7 @@ Hex-Rays 官方提供三个版本，按用途选：
 
 IDA 的 MCP 不是由 `mcp-config.json` 自动配置的，需要在 IDA 里手动起服务：
 
-1. IDA 内菜单 `Edit → Plugins → MCP` 启动服务
+1. IDA 内菜单 `Edit -> Plugins -> MCP` 启动服务
 2. 服务地址固定 `http://127.0.0.1:13337/mcp`
 3. 在 agent 客户端里手动添加：
 
