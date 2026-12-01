@@ -18,7 +18,7 @@
 | Node.js | **v26.13.1** (Lithium LTS) | 便携版（win-x64） | `runtime/nodejs/` | ✅ |
 | JDK | **25.0.5.1+2** (Temurin) | Adoptium 便携版 | `runtime/jdk/` | ✅ |
 | Ghidra | **12.2 PUBLIC** | 官方 release | `ghidra/ghidra_12.2_PUBLIC/` | ✅ |
-| IDA | 9.4 便携版 | 自带 | `IDA/` | ✅ |
+| IDA | 9.4（验证版本） | 商业软件，自行获取 | `IDA/` | ⚪ 可选 |
 | jadx-headless-mcp | 0.7.1 | 官方 release | `jadx/` | ✅ |
 
 > **rea 版本说明（2026-11-29 升级到 6.10.1）**
@@ -85,7 +85,12 @@ Skill 版本：15 个 skill 的 frontmatter 带 `source` 字段；`reverse-engin
 
 本仓库（GitHub 发布版）只包含 **编排层 + skill 库 + 部署脚本 + 文档**，约 320 KB。
 
-`runtime/`、`ghidra/`、`IDA/`、`jadx/`、`npm-pkgs/`、`tools/` 等第三方大件**不入仓库**，
-按 `README.md` 的「前置组件」表自行准备并摆放到位。
+`runtime/`、`ghidra/`、`jadx/`、`npm-pkgs/`、`tools/` 五个可再分发组件，从
+[Releases · Components](https://github.com/beicaiai/beicaiworkflow/releases/tag/components)
+下载 zip 解压到包根目录即可（共 831 MB）。
+
+`IDA/` **不在仓库、也不在 Release** —— 它是 Hex-Rays 商业软件，需自行获取
+（IDA Free / Home / Pro 三档，见 `README.md`「关于 IDA Pro」）。缺 IDA 不影响其余全部功能，
+native 分析由 Ghidra 12.2 承担。
 
 版本锁表约束的是这些第三方组件的版本。改版本前请走上面的受控升级流程。

@@ -115,7 +115,7 @@
 
 #### 关于 IDA Pro
 
-IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**。
+IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**。但它是**可选**的，不是必需件。
 
 **没有 IDA，这套工作流功能完整。** 具体影响只有一条：
 
@@ -127,7 +127,35 @@ IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**�
 
 原因是 `mcp-config.json` 的 6 个 server 里本来就没有 `ida` —— ida-pro-mcp 是用户在 IDA 里手动启动的可选外挂，不属于必需组件。`deploy.py` 检测不到 `IDA/IDA_Pro_9.4_CN/ida.exe` 时静默跳过，不告警、不中断。
 
-**需要 IDA 时**：自行向 Hex-Rays 购买授权，装好后把目录放到 `IDA/IDA_Pro_9.4_CN/`（`ida.exe` 在该层），重新跑一次 `一键部署.bat` 即可自动识别。
+##### 怎么拿到 IDA
+
+Hex-Rays 官方提供三个版本，按用途选：
+
+| 版本 | 授权范围 | 反编译器 | 获取方式 |
+|---|---|---|---|
+| **IDA Free** | 非商业用途 | 有限（云反编译，x86/x64） | <https://hex-rays.com/ida-free> — 注册账号即可免费下载 |
+| **IDA Home** | 个人非商业 | 完整 | <https://hex-rays.com/ida-home> — 订阅制 |
+| **IDA Pro** | 商业 | 完整 | <https://hex-rays.com/ida-pro> — 联系销售或在线购买 |
+
+下载后是安装程序，装完把安装目录整体复制到 `IDA/IDA_Pro_9.4_CN/`（确保 `ida.exe` 就在这一层），重跑 `一键部署.bat` 即可自动识别。
+
+> **版本说明**：本项目在 IDA Pro 9.4 上验证。IDA Free / Home 的目录结构与插件 API 与 Pro 有差异，`ida-pro-mcp` 插件未必能直接加载 —— 若用免费版遇到 MCP 起不来，属预期行为，用 Ghidra 即可。
+
+##### 用 IDA 时怎么接 MCP
+
+IDA 的 MCP 不是由 `mcp-config.json` 自动配置的，需要在 IDA 里手动起服务：
+
+1. IDA 内菜单 `Edit → Plugins → MCP` 启动服务
+2. 服务地址固定 `http://127.0.0.1:13337/mcp`
+3. 在 agent 客户端里手动添加：
+
+```json
+{"mcpServers":{"ida-pro-mcp":{"type":"http","url":"http://127.0.0.1:13337/mcp"}}}
+```
+
+4. 重启 agent，`ida-pro-mcp` 出现即接通
+
+**这一步不影响其余 6 个 server** —— 它们由 `mcp-config.json` 全自动加载，与 IDA 无关。
 
 > 版本要求是硬的，不是建议。REA 6.10.1 的 `GhidraReleasePolicy` 里硬编码
 > `SUPPORTED_GHIDRA_VERSION = "12.2"`、`ADMITTED_GHIDRA_MINOR_FLOOR = 2`，
