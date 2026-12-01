@@ -101,7 +101,22 @@
 
 仓库只包含**编排层、skill 库、部署脚本和文档**（约 320 KB）。组件体积大且属第三方发行版，分离在 Release 发布：
 
-> **[⬇ 下载组件包 · Components](https://github.com/beicaiai/beicaiworkflow/releases/tag/components)** — 5 个 zip，共 831 MB
+两种方式任选：
+
+**A. 脚本自动拉取（推荐，agent 部署用这个）**
+
+```powershell
+.\fetch-components.ps1                 # 先试本仓库 Release，失败自动落回上游官方源
+.\fetch-components.ps1 -Channel upstream   # 只走上游官方源
+.\fetch-components.ps1 -Only runtime,ghidra # 只下指定组件
+```
+
+每个文件强制 SHA256 校验，不匹配立即删除。
+
+**B. 手动下载** — 见 **[组件下载指南](docs/组件下载指南.md)**（含全部官方 URL + SHA256 + 目录形态）
+
+也可直接下本仓库 Release 的 5 个预打包 zip：
+**[⬇ 下载组件包 · Components](https://github.com/beicaiai/beicaiworkflow/releases/tag/components)** — 共 831 MB
 
 | 文件 | 解压到 | 内容 | 来源 |
 |---|---|---|---|
