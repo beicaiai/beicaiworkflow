@@ -97,19 +97,37 @@
 
 ## 快速开始
 
-### 1. 前置组件（不进本仓库）
+### 1. 前置组件
 
-仓库只包含**编排层、skill 库、部署脚本和文档**（约 320 KB）。以下大件请自行准备，按目录摆放：
+仓库只包含**编排层、skill 库、部署脚本和文档**（约 320 KB）。组件体积大且属第三方发行版，分离在 Release 发布：
 
-| 目录 | 内容 | 建议来源 |
-|---|---|---|
-| `runtime/nodejs/` | 便携 Node.js **≥ 26.12.1**（REA 6.8+ 硬性要求） | nodejs.org 官方 zip |
-| `runtime/jdk/` | 便携 JDK **25+**（Ghidra 12.2 要求） | Adoptium Temurin |
-| `runtime/tools-bin/` | 各工具官方 Windows x64 二进制 | 见 [`docs/tool-dependencies.md`](docs/tool-dependencies.md) |
-| `npm-pkgs/` | `rea-agents-6.10.1.tgz`、`bla-agents-3.7.0.tgz` | 上游 npm 包 |
-| `ghidra/ghidra_12.2_PUBLIC/` | Ghidra 12.2 | ghidra-sre.org |
-| `IDA/` | IDA Pro 9.4（**需自行合法授权**） | Hex-Rays |
-| `jadx/` | `jadx-headless-mcp-0.7.1-all.jar` | 上游 release |
+> **[⬇ 下载组件包 · Components](https://github.com/beicaiai/beicaiworkflow/releases/tag/components)** — 5 个 zip，共 831 MB
+
+| 文件 | 解压到 | 内容 | 来源 |
+|---|---|---|---|
+| `runtime.zip` | `runtime/` | 便携 Node.js 26.13.1 + JDK 25（Temurin）+ 5 个工具 exe | nodejs.org / Adoptium / 各工具官方 |
+| `ghidra.zip` | `ghidra/` | Ghidra 12.2 PUBLIC | ghidra-sre.org |
+| `jadx.zip` | `jadx/` | `jadx-headless-mcp-0.7.1-all.jar` | 上游 release |
+| `npm-pkgs.zip` | `npm-pkgs/` | `rea-agents-6.10.1.tgz`、`bla-agents-3.7.0.tgz` | 上游 npm |
+| `tools.zip` | `tools/` | 5 个工具的 Windows x64 官方 zip 原件 | 各工具官方 release |
+
+**IDA Pro 不在其中** —— 见下节。
+
+#### 关于 IDA Pro
+
+IDA Pro 是 Hex-Rays 的商业软件，本仓库与其 Release **均不分发**。
+
+**没有 IDA，这套工作流功能完整。** 具体影响只有一条：
+
+| 受影响 | 不受影响 |
+|---|---|
+| `ida-pro-mcp`（13337 端口）不可用 | `rea` / `craft` / `bla` / `safe` / `fast` / `rust` / `shrink` 全部正常 |
+| IDA 作为 native 反编译引擎不可选 | **Ghidra 12.2 承担全部 native 分析**，六阶段流水线照常跑完 |
+| | JADX（安卓）、Node（JS/Electron）链路不受任何影响 |
+
+原因是 `mcp-config.json` 的 6 个 server 里本来就没有 `ida` —— ida-pro-mcp 是用户在 IDA 里手动启动的可选外挂，不属于必需组件。`deploy.py` 检测不到 `IDA/IDA_Pro_9.4_CN/ida.exe` 时静默跳过，不告警、不中断。
+
+**需要 IDA 时**：自行向 Hex-Rays 购买授权，装好后把目录放到 `IDA/IDA_Pro_9.4_CN/`（`ida.exe` 在该层），重新跑一次 `一键部署.bat` 即可自动识别。
 
 > 版本要求是硬的，不是建议。REA 6.10.1 的 `GhidraReleasePolicy` 里硬编码
 > `SUPPORTED_GHIDRA_VERSION = "12.2"`、`ADMITTED_GHIDRA_MINOR_FLOOR = 2`，
