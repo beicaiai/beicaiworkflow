@@ -39,6 +39,9 @@ param(
 
     [string]$Dest = $PSScriptRoot,
 
+    # HTTP 代理，例如 http://127.0.0.1:7897；不传则自动探测 7897/7890
+    [string]$Proxy = '',
+
     [switch]$NoExtract
 )
 
@@ -156,11 +159,32 @@ function Write-Err($msg)  { Write-Host "  [FAIL] $msg" -ForegroundColor Red }
 function Get-FileWithRetry {
     param([string]$Url, [string]$OutFile, [int]$Retries = 3)
 
+    # 大件下载优先走 curl（HTTP/2 + 更好的断网容错），代理自动探测：
+    #   1. 显式 -Proxy 参数
+    #   2. 常见本机代理端口 7890/7897 探测（GitHub 直连在大陆网络下常被重置）
+    #   3. 都失败再回落 Invoke-WebRequest
     for ($i = 1; $i -le $Retries; $i++) {
         try {
             if (Test-Path $OutFile) { Remove-Item $OutFile -Force }
             $sw = [Diagnostics.Stopwatch]::StartNew()
-            Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 1800
+
+            $curlArgs = @('-L','--connect-timeout','15','--retry','2','--retry-delay','5',
+                          '-o', $OutFile, '-s', '-S', $Url)
+            $usedProxy = ''
+            if ($Proxy) { $curlArgs = @('-x', $Proxy) + $curlArgs }
+            else {
+                foreach ($p in 'http://127.0.0.1:7897','http://127.0.0.1:7890') {
+                    $probe = curl.exe -x $p --connect-timeout 3 --max-time 5 -s -o NUL -w '%{http_code}' `
+                              'https://github.com/robots.txt' 2>$null
+                    if ($probe -eq '200') { $curlArgs = @('-x', $p) + $curlArgs; $usedProxy = $p; break }
+                }
+            }
+
+            & curl.exe @curlArgs
+            if ($LASTEXITCODE -ne 0 -and -not $usedProxy) {
+                throw "curl exit $LASTEXITCODE"
+            }
+            if (-not (Test-Path $OutFile)) { throw "no output file" }
             $sw.Stop()
             $sz = (Get-Item $OutFile).Length
             $mbps = if ($sw.Elapsed.TotalSeconds -gt 0) { ($sz / 1MB) / $sw.Elapsed.TotalSeconds } else { 0 }
@@ -169,7 +193,17 @@ function Get-FileWithRetry {
         }
         catch {
             Write-Warn2 "第 $i/$Retries 次失败: $($_.Exception.Message)"
-            if ($i -lt $Retries) { Start-Sleep -Seconds (3 * $i) }
+            if ($i -lt $Retries) {
+                Start-Sleep -Seconds (3 * $i)
+                # curl 全败时回落到 Invoke-WebRequest（走系统代理设置）
+                if ($i -eq $Retries -and $null -eq $Proxy) {
+                    Write-Warn2 "curl 全败，回落 Invoke-WebRequest..."
+                    try {
+                        Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing -TimeoutSec 1800
+                        return $true
+                    } catch { Write-Warn2 "回落也失败: $($_.Exception.Message)" }
+                }
+            }
         }
     }
     return $false
@@ -270,13 +304,19 @@ foreach ($name in $targets) {
             Write-Warn2 "$($c.ExtractTo)/ 已存在，跳过解压(如需覆盖请先删除)"
         } else {
             Write-Step "解压 -> $($c.ExtractTo)/"
+            $extracted = $false
             try {
                 Expand-Archive -LiteralPath $zipPath -DestinationPath $Dest -Force
-                Write-Ok "解压完成"
+                $extracted = $true
             } catch {
-                Write-Err "解压失败: $($_.Exception.Message)"
-                $failed += $name
+                # Expand-Archive 对含本地编码(GBK)文件名的 zip 会报"路径中具有非法字符"，
+                # 回落 bsdtar（Windows 10+ 自带，按系统代码页正确解码）
+                Write-Warn2 "Expand-Archive 失败，回落 tar 解压..."
+                tar -xf $zipPath -C $Dest 2>$null
+                if ($LASTEXITCODE -eq 0) { $extracted = $true }
             }
+            if ($extracted) { Write-Ok "解压完成" }
+            else { Write-Err "解压失败(Expand-Archive 与 tar 均失败)"; $failed += $name }
         }
         Remove-Item -LiteralPath $zipPath -Force -ErrorAction SilentlyContinue
     }
