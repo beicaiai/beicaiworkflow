@@ -1,0 +1,78 @@
+{
+  "schema": "mcp-pipeline-kit/servers@1",
+  "note": "通用 MCP 注册表。gui=true 的工具无法纯 headless；cliOnly=true 的工具通过 shell 调用而非 MCP。",
+  "servers": [
+    {
+      "id": "rea",
+      "command": "npx",
+      "args": ["-y", "rea-agents"],
+      "role": "01 侦察：原生二进制 / JS / Electron / .NET / Android / 固件",
+      "gui": false,
+      "install": "npm 即可，无需桌面软件"
+    },
+    {
+      "id": "craft",
+      "command": "craft-anything-cli",
+      "args": ["mcp"],
+      "role": "01-02 理解与复刻：320 工具；研究 → 重建 → 对照",
+      "gui": false,
+      "install": "cargo install --path apps/craft-anything-cli 或下载独立 CLI；桌面 App 完全不必装",
+      "evidence": "README.md §Built for agents: every tool is also a CLI subcommand and an MCP tool, so an agent can run a whole rebuild without the app"
+    },
+    {
+      "id": "rust-anything",
+      "command": "rust-anything",
+      "args": ["mcp"],
+      "role": "02-03 整仓迁移 + gate 行为等价门禁",
+      "gui": false,
+      "install": "cargo install rust-anything 或 npm i -g rust-anything",
+      "evidence": "README.md 命令表: rust-anything setup / doctor / mcp"
+    },
+    {
+      "id": "safe-anything",
+      "command": "safe-anything",
+      "args": ["mcp"],
+      "role": "04 漏洞 / 密钥 / 依赖 / Agent 配置审计",
+      "gui": false,
+      "install": "cargo install safe-anything 或 npx safe-anything",
+      "evidence": "src/main.rs AFTER_HELP: safe-anything mcp serve scan and list_rules to AI agents over MCP"
+    },
+    {
+      "id": "fast-anything",
+      "command": "fast-anything",
+      "args": ["mcp"],
+      "role": "02-03 热点剖析 + 单函数移植 + 500 次重放验证",
+      "gui": false,
+      "install": "npm i -g @el4cteo/fast-anything 或 cargo install fast-anything"
+    },
+    {
+      "id": "bla",
+      "command": "npx",
+      "args": ["-y", "bla-agents", "mcp"],
+      "role": "04 反 AI 逆向加固（仅自有产物）",
+      "gui": false,
+      "install": "npx bla-agents setup 可自动注册；此条为通用 stdio 直连模板",
+      "evidence": "docs/cli-and-mcp.md: setup 自动注册 bla MCP server"
+    },
+    {
+      "id": "shrink-anything",
+      "command": "shrink-anything",
+      "args": [],
+      "role": "03.5 减枝：删死代码 / 依赖 / 资源，每刀验测试，坏刀 undo",
+      "gui": false,
+      "cliOnly": true,
+      "install": "npm i -g @el4cteo/shrink-anything 或 cargo install shrink-anything",
+      "note": "官方 skill 声称有 shrink_* MCP tools，但 README 与 src/main.rs 未见 mcp 子命令；暂由 pipeline skill 通过 shell 执行，待确认后切换"
+    },
+    {
+      "id": "anything-analyzer",
+      "command": "",
+      "args": [],
+      "role": "01 流量抓包：CDP + MITM 全场景",
+      "gui": true,
+      "cliOnly": true,
+      "install": "从 Releases 安装 Electron 桌面应用",
+      "note": "package.json 无 bin 字段；MCP server 依赖 electron session，必须在应用内启用 StreamableHTTP。无法纯 headless。"
+    }
+  ]
+}
