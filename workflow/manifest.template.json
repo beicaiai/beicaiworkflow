@@ -1,0 +1,31 @@
+{
+  "schema": "pipeline/manifest@1",
+  "project": "TARGET_PROJECT_NAME",
+  "target": "TARGET_PATH_OR_URL",
+  "owner": "self | third_party",
+  "authorization": "AUTHORIZATION_SOURCE_AND_SCOPE",
+  "scope": {
+    "include": ["TARGET_FILE_OR_MODULE"],
+    "exclude": ["SECRET_PATH", "PRODUCTION_DB"]
+  },
+  "budget": {
+    "max_rounds": 3,
+    "token_budget": 200000,
+    "max_shrink_cuts": 20
+  },
+  "modes": {
+    "recon": true,
+    "rebuild": false,
+    "migrate": true,
+    "shrink": true,
+    "harden": true,
+    "ui_check": false
+  },
+  "gates": {
+    "require_checklist_signature": true,
+    "require_two_consecutive_passes": true,
+    "byte_exact_optional": false,
+    "fail_on_sarif": "high"
+  },
+  "notes": "把本文件放到项目根。authorization 为空或 owner=third_party 且无授权时，pipeline skill 必须在 00 阶段停机。"
+}

@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\nodejs\\node.exe",
+      "args": [
+        "<WORKFLOW_ROOT>\\runtime\\nodejs\\node_modules\\rea-agents\\scripts\\rea.mjs",
+        "mcp"
+      ],
+      "_source": "本地 tgz（离线）· github.com/morluto/rea"
+    },
+    "bla": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\nodejs\\node.exe",
+      "args": [
+        "<WORKFLOW_ROOT>\\runtime\\nodejs\\node_modules\\bla-agents\\dist\\cli.js",
+        "mcp"
+      ],
+      "_source": "本地 tgz（离线）· github.com/qybaihe/bla"
+    },
+    "fast-anything": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\tools-bin\\fast-anything\\fast-anything.exe",
+      "args": [
+        "mcp"
+      ],
+      "_source": "本地 zip（离线）· github.com/EL4CTEO/fast-anything"
+    },
+    "rust-anything": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\tools-bin\\rust-anything\\rust-anything.exe",
+      "args": [
+        "mcp"
+      ],
+      "_source": "本地 zip（离线）· github.com/erkamyaman/rust-anything"
+    },
+    "safe-anything": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\tools-bin\\safe-anything\\safe-anything.exe",
+      "args": [
+        "mcp"
+      ],
+      "_source": "本地 zip（离线）· github.com/erkamyaman/safe-anything"
+    },
+    "craft": {
+      "command": "<WORKFLOW_ROOT>\\runtime\\tools-bin\\craft\\craft-anything-cli.exe",
+      "args": [
+        "mcp"
+      ],
+      "_source": "本地 zip（离线）· github.com/storytold/craft-anything"
+    }
+  }
+}

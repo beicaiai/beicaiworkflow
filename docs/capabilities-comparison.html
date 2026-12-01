@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七个 Anything 系项目 · 显著能力分析</title>
+<style>
+  :root{--green:#0f5132;--green2:#146356;--accent:#2f855a;--bg:#f6f9f7;--card:#ffffff;--ink:#1d2b25;--muted:#5c6d64;--line:#dae5de;--code:#f0f4f1;--warn:#fff6e5}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;line-height:1.7;font-size:15px}
+  .layout{display:flex;min-height:100vh}
+  nav{position:sticky;top:0;align-self:flex-start;width:236px;flex:0 0 236px;height:100vh;overflow:auto;background:var(--green);color:#e8f3ec;padding:26px 18px}
+  nav .brand{font-size:17px;font-weight:700;letter-spacing:.3px;margin-bottom:4px}
+  nav .sub{font-size:12px;opacity:.75;margin-bottom:22px}
+  nav a{display:block;color:#d9eadf;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13px;margin:2px 0}
+  nav a:hover{background:rgba(255,255,255,.1)}
+  nav a.active{background:#ffffff;color:var(--green);font-weight:700}
+  main{flex:1;max-width:1080px;padding:38px 44px 80px;margin:0 auto}
+  header.hero{background:linear-gradient(135deg,#0f5132,#1b7a53);color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:26px}
+  header.hero h1{margin:0 0 8px;font-size:28px;line-height:1.35}
+  header.hero p{margin:4px 0;opacity:.92;font-size:13px}
+  h2{font-size:21px;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:8px;margin-top:38px}
+  h3{font-size:17px;color:var(--green2);margin:24px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .card .tag{display:inline-block;background:#e5f3ea;color:var(--green);font-size:12px;padding:2px 9px;border-radius:12px;margin-bottom:8px;font-weight:700}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;margin:14px 0;font-size:13.5px}
+  th{background:#e9f2ec;color:var(--green);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  code{font-family:'Cascadia Code',Consolas,monospace;font-size:12.5px;background:var(--code);padding:1px 5px;border-radius:4px;color:#12463a}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:10px 0}
+  pre code{background:none;padding:0}
+  .kw{color:#8b3a62;font-weight:700}
+  .yes{color:#0f7a4a;font-weight:700}.no{color:#9aa8a0}.part{color:#b07d18;font-weight:700}
+  .note{background:var(--warn);border-left:4px solid #d9a441;padding:12px 16px;border-radius:8px;margin:14px 0}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--green2)}
+  @media(max-width:900px){nav{display:none}main{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">七项目能力分析</div>
+  <div class="sub">2026-11-28 · 只分析未安装</div>
+  <a href="#overview" class="active">结论先行</a>
+  <a href="#rea">1 · REA</a>
+  <a href="#craft">2 · Craft Anything</a>
+  <a href="#rust">3 · Rust Anything</a>
+  <a href="#safe">4 · Safe Anything</a>
+  <a href="#fast">5 · Fast Anything</a>
+  <a href="#analyzer">6 · Anything Analyzer</a>
+  <a href="#bla">7 · BLA</a>
+  <a href="#matrix">横向矩阵</a>
+  <a href="#patterns">共同范式</a>
+  <a href="#risks">风险边界</a>
+</nav>
+<main>
+<header class="hero">
+  <h1>七个「Anything 系」项目 · 显著能力分析</h1>
+  <p>数据来源：GitHub REST API（元数据 / 递归文件树 / 文件内容）+ 仓库 README 与关键源码 · 采集于 2026-11-28</p>
+  <p>边界：只分析，不安装。未克隆、未安装依赖、未执行任何项目代码；性能数字为项目方自述，未独立复现。</p>
+</header>
+
+<section id="overview">
+<h2>0 · 结论先行</h2>
+<table>
+<tr><th>项目</th><th>定位</th><th>最突出的能力</th><th>成熟度信号</th></tr>
+<tr><td><b>morluto/rea</b></td><td>面向 Agent 的通用逆向 MCP/CLI</td><td>多平台 provider 矩阵（Hopper/Ghidra/IDA/Kuna + JS/Electron/.NET/Android/固件），证据化结论，可构建 RL 环境</td><td>10,524 文件（3,433 测试），MIT，481.8k stars</td></tr>
+<tr><td><b>craft-anything</b></td><td>纯 Rust 的 clean-room 研究→复刻引擎</td><td>320 工具同时是 CLI 与 MCP；Study→Build→Check→Ready 闭环</td><td>1,639 文件，Apache-2.0，README 自标 early alpha</td></tr>
+<tr><td><b>rust-anything</b></td><td>整仓逐步移植到 Rust</td><td>analyze→bridge→record→port→diff→shadow→gate；gate 为硬门槛</td><td>4,004 文件，11 种语言生成器，Apache-2.0</td></tr>
+<tr><td><b>safe-anything</b></td><td>100% Rust 单命令安全扫描</td><td>110 规则 + OSV 依赖审计 + AI Agent 配置审计；SARIF/baseline/CI 阈值</td><td>265 文件，MIT，自述 1,195 文件 / 0.03s</td></tr>
+<tr><td><b>fast-anything</b></td><td>只加速最慢的 5%</td><td>剖析排序 + 500 次重放 + 1/5 holdout + A/A 基准 + 可逆切换</td><td>207 文件，11 种运行时，MIT</td></tr>
+<tr><td><b>anything-analyzer</b></td><td>全场景抓包 + AI 协议逆向</td><td>CDP + MITM 双通道统一 Session；5 种 AI 模式，JS 加密 Hook，MCP 双向</td><td>346 文件，Electron 35 + React 19</td></tr>
+<tr><td><b>bla</b></td><td>Counter-REA 蓝队防御 MCP/CLI</td><td>31 个 MCP 防御工具 + 26 类产物 shield；exhaustion/deception/格式原生三层</td><td>633 文件，MIT，仅防御自有资产</td></tr>
+</table>
+<div class="card"><span class="tag">横向判断</span>七个项目构成「攻—防—迁移—性能—安全—流量」完整工具链：<code>rea</code>/<code>craft-anything</code> 理解与复刻，<code>bla</code> 反制 AI 逆向，<code>rust-anything</code>/<code>fast-anything</code> 做等价性驱动的 Rust 化，<code>safe-anything</code> 静态防御审计，<code>anything-analyzer</code> 流量层协议还原。共同范式：<b>MCP 优先 + CLI 双入口 + Agent skill + 可验证证据链 + 可逆/审批</b>。</div>
+</section>
+
+<section id="rea">
+<h2>1 · morluto/rea — 通用逆向分析平台</h2>
+<div class="card"><span class="tag">定位</span>README.md：一个 MCP，让 Agent 在没有源码时研究软件、给出证据并复刻功能。</div>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>跨目标逆向：原生二进制、JS/Electron、.NET、网站、Android、固件、录制运行/网络活动</td><td>README.md §<i>What you can analyze</i>；<code>src/{adb,android,apktool,dotnet,electron,firmware,java,javascript,il2cpp,wasm,pcap,sqlite,uefi,yara}/</code></td></tr>
+<tr><td>多反编译引擎编排：Hopper / Ghidra / IDA / Kuna，按格式与宿主 OS 选择</td><td>README.md §<i>FAQ</i>；<code>src/{hopper,ghidra,ida,kuna,cutter,rizin,jeb,objdump,frida,gdb}/</code></td></tr>
+<tr><td>MCP + CLI 双通路：stdio 与 streamable HTTP；工具目录构建期录制并带 SHA-256 身份</td><td><code>src/main.ts</code>: <code>serveStdio</code>、<code>parseMcpHttpEndpoint</code>；<code>src/recordedMcpCatalog.ts</code>: <code>RECORDED_MCP_CATALOG_SHA256</code></td></tr>
+<tr><td>证据化结论：本地分析、返回伪代码/汇编与模块关系，附证据与局限；快照/导入导出</td><td>README.md §<i>How REA works</i>；<code>docs/error-contract.schema.json</code>、<code>src/artifacts/</code></td></tr>
+<tr><td>RL 环境构建：从录制 Web 会话或 Linux 桌面 App 建本地练习环境</td><td>README.md §<i>Build RL environments</i>；<code>docs/agent-environments.md</code></td></tr>
+<tr><td>案例级验证：DX-Ball 用 3,205 个 x86 用例 + 63 个编译函数字节校验；Notion IPC 桥；TH04 弹幕环</td><td>README.md §<i>Showcases</i></td></tr>
+</table>
+</section>
+
+<section id="craft">
+<h2>2 · storytold/craft-anything — 研究并复刻任意软件</h2>
+<div class="card"><span class="tag">定位</span>用真实检查工具研究目标，让编码 Agent 按指定技术栈造新项目，再反复对照直到接近原作。</div>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>四步闭环 Study → Build → Check → Ready；Check 按三档页面宽度 / 游戏自检 / App 运行比对</td><td>README.md §<i>How it works</i></td></tr>
+<tr><td>320 个工具，每个同时是 CLI 命令与 MCP 工具；检查不需要 AI</td><td>README.md 能力卡片；<code>crates/mcp/src/lib.rs</code></td></tr>
+<tr><td>完整 MCP 语义：动态 toolset、进度/取消、<code>evidence://</code> 与 <code>investigation://</code> 资源、六个引导 prompt</td><td><code>crates/mcp/src/lib.rs</code> 文件头注释与实现</td></tr>
+<tr><td>审批与配额护栏：执行代码/改设备返回 <code>consent_required</code>；超预算响应转 <code>over_limit</code> 并指向证据；默认 8 MiB 响应预算</td><td><code>crates/mcp/src/lib.rs</code>（<code>DEFAULT_MAX_RESPONSE_BYTES</code>）</td></tr>
+<tr><td>鲁棒性编码约束：deny unwrap / expect / panic / unimplemented / todo / unreachable</td><td><code>crates/mcp/src/lib.rs</code> 顶部</td></tr>
+<tr><td>纯 Rust 全栈、13 个 crate、跨平台（macOS/Windows/Linux/FreeBSD/Web-native）、Clean room 与 Deep 双模式</td><td>README.md；文件树 <code>crates/{ai,analysis,disasm,engine,engines,evidence,formats,js,mcp,platform,setup,testkit,ui-egui}/</code></td></tr>
+</table>
+</section>
+
+<section id="rust">
+<h2>3 · erkamyaman/rust-anything — 行为等价驱动的整仓 Rust 化</h2>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>完整流水线：<code>analyze→bridge→record→port→build→diff→shadow→gate</code>；<code>go --agent claude -- &lt;慢命令&gt;</code>；<code>enable/disable</code> 切换调用方</td><td><code>src/main.rs</code> 的 <code>after_help</code> 与 <code>Cmd</code>；README.md</td></tr>
+<tr><td>硬门槛 gate：fmt、clippy（警告即错误）、cargo test、无未解释 unsafe、无 stub、无照抄录制答案，回放全部匹配</td><td><code>src/gate.rs</code> 头注释与 <code>Check</code> 结构</td></tr>
+<tr><td>11 种源语言各有生成器与测试脚手架：TS/JS、Python、Go、Ruby、Java、C、PHP、C#、Kotlin、PowerShell</td><td>文件树 <code>src/codegen_*.rs</code>、<code>src/harness_*.rs</code></td></tr>
+<tr><td>桥接形态 Napi/Wasm 可选；Host/Android 双 profile，Android 通过 JNI 库与设备回放</td><td><code>src/main.rs</code> 枚举；<code>src/{android,android_device,bridge}.rs</code></td></tr>
+<tr><td>生态接入：setup 支持 Claude Code / Codex / Cursor / Gemini CLI / OpenCode；内置 MCP 与 skill</td><td>README.md §<i>Quick start</i>；<code>src/{mcp,mcp_prompts}.rs</code>，<code>skills/rust-anything/SKILL.md</code></td></tr>
+<tr><td>风险与漂移护栏：shadow、drift、risks、rules、pin、fuzz、from_tests、tolerance</td><td>文件树 <code>src/</code></td></tr>
+</table>
+</section>
+
+<section id="safe">
+<h2>4 · erkamyaman/safe-anything — 单命令全栈安全扫描</h2>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>110 条规则、9 语言 + SQL：注入、XSS、eval、SSRF、路径穿越、不安全反序列化、弱加密</td><td>README.md 能力表与「All 110 rules」；<code>docs/rules.md</code></td></tr>
+<tr><td>密钥泄露检测，输出始终脱敏；锁文件最多读 64 MB 并对 OSV.dev 查 CVE，<code>--offline</code> 可断网</td><td>README.md；<code>src/rules/secrets.rs</code>；<code>src/deps.rs</code>（<code>Advisories::lookup</code>）</td></tr>
+<tr><td>基础设施扫描：Android/iOS、Docker、GitHub Actions、Kubernetes、Terraform、nginx</td><td>README.md；<code>src/rules/{config,mobile}.rs</code></td></tr>
+<tr><td>AI Agent 配置审计：MCP server、Claude Code/Codex/Cursor/Gemini/OpenCode 的 hooks、skills、权限、不可见 Unicode、未 pin MCP</td><td>README.md 终端演示；<code>src/rules/agent.rs</code></td></tr>
+<tr><td>CI 友好：JSON、SARIF 2.1.0、baseline（规则+路径+行 SHA-256）、<code>--fail-on</code> 阈值（默认 high 退出 1）、MCP scan/list_rules</td><td><code>src/main.rs</code>、<code>src/sarif.rs</code>、<code>src/mcp.rs</code></td></tr>
+</table>
+</section>
+
+<section id="fast">
+<h2>5 · EL4CTEO/fast-anything — 只加速最慢的 5%</h2>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>剖析与可移植性排序；<code>--duration</code> 服务/GUI、<code>--calibrate</code> 测 profiler 开销、<code>--explain</code> 只检查配置</td><td>README.md §<i>Use</i>；<code>src/{hotspot,backend}.rs</code></td></tr>
+<tr><td>单函数 crate + <code>TASK.md</code> 交给 Agent；<code>enable/disable</code> 与 <code>FAST_ANYTHING_DISABLE=1</code> 双向回退</td><td>README.md；<code>src/main.rs</code>（<code>Cmd::Go</code>）、<code>src/pipeline.rs</code></td></tr>
+<tr><td>强验证防作弊：最多 500 次真实调用 + 边界值（NaN、±∞、-0.0、空、非 ASCII、更大输入）；每第 5 次调用对 Agent 隐藏；更慢则不启用</td><td>README.md §<i>Proof, not vibes</i></td></tr>
+<tr><td><code>bench</code> 带 A/A 噪声对照；<code>report</code> 输出 Markdown + SVG PR 卡片</td><td>README.md 命令表；<code>src/{bench,report}.rs</code></td></tr>
+<tr><td>11 种运行时：Python(PyO3)、JS/TS(napi-rs)、Ruby、Java、Kotlin、Go、PHP(FFI)、C/C++、C#、R；Android 用 adb + simpleperf 只排名不移植</td><td>README.md §<i>Languages</i> / §<i>Android</i>；<code>src/{python,node,android,device}.rs</code></td></tr>
+</table>
+</section>
+
+<section id="analyzer">
+<h2>6 · Mouseww/anything-analyzer — 全场景抓包 + AI 协议逆向</h2>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>双通道统一会话：内嵌浏览器 CDP Fetch + 内置 MITM HTTPS 代理（8888，自动签 TLS 证书、域名 LRU 缓存）</td><td>README.md §<i>三大核心能力</i>；<code>src/main/capture/capture-engine.ts</code>、<code>src/main/cdp/cdp-manager.ts</code></td></tr>
+<tr><td>全来源覆盖：网页、桌面/Electron、curl、Python/Node/Go、手机 Wi-Fi 代理、IoT；SSE/WebSocket 识别；存储快照；来源标记与域名过滤</td><td>README.md「全部功能」；<code>src/main/capture/{storage-collector,js-injector,replay-engine}.ts</code></td></tr>
+<tr><td>两阶段 AI 分析 + 5 模式；JS Hook 拦截 fetch/XHR/crypto.subtle/CryptoJS/SM2/3/4；加密代码提取；流式输出 + 追问</td><td>README.md；<code>src/main/ai/{ai-analyzer,subagent-analyzer,crypto-script-extractor,prompt-builder,llm-router}.ts</code></td></tr>
+<tr><td>MCP 双向：Client 接外部 Server（stdio + StreamableHTTP），内置 Server 供 Claude Desktop / Cursor 调用</td><td><code>src/main/mcp/{mcp-server,mcp-manager,mcp-config}.ts</code>（<code>McpServer</code> + <code>StreamableHTTPServerTransport</code> + zod）</td></tr>
+<tr><td>只读捕获不改包；WebSocket 隧道不解密；body 上限 1 MB；本地 SQLite；系统代理一键设置；CA 管理与自动更新</td><td>README.md CA 说明与 §<i>Tech Stack</i>；<code>src/main/db/database.ts</code></td></tr>
+</table>
+</section>
+
+<section id="bla">
+<h2>7 · qybaihe/bla — 反制 AI 逆向代理的蓝队防御</h2>
+<div class="note"><b>使用边界：</b>README.md 明确 Defensive Use Only，仅用于保护软件作者自己的知识产权与发布产物；<code>--apply</code> 只覆盖构建输出、不碰源码，上线前须运行自己的测试。</div>
+<table>
+<tr><th>显著能力</th><th>仓库内证据</th></tr>
+<tr><td>一键闭环：<code>harden .</code> 自动发现构建产物，audit → protect → verify，输出 <code>.bla-hardened/</code>；<code>--apply</code> 生效、<code>--restore</code> 回滚</td><td>README.md §<i>Quick Start</i>；<code>src/engine/{harden,harden-apply,auditor,protector,verifier,defender}.ts</code></td></tr>
+<tr><td>Agent 驱动闭环：setup 接入 9 类 Agent；<code>bla_weave_plan→bla_verify_weave→bla_harden→bla_verify</code>，结果带 <code>nextSteps</code></td><td>README.md；<code>src/mcp/server.ts</code>、<code>src/setup/</code></td></tr>
+<tr><td>31 个防御 MCP 工具 + 26 类产物：DEX、GGUF/Safetensors、ASAR、WASM、SQLite、PTX、JVM、EVM、BEAM、UF2 等</td><td>README.md badge；<code>src/shields/formats/</code>（71 个 shield 文件）</td></tr>
+<tr><td>三层防御：exhaustion（token/预算放大、调用图迷宫、<code>rea-budget-matrix</code>）、deception（shadow-business-logic、semantic-honeypot、decompiler-illusion）、格式原生 shield</td><td><code>src/shields/{exhaustion,deception,formats,chaff,javascript}/</code></td></tr>
+<tr><td>不靠变量重命名：O(1) 数论 opaque predicate（<code>7x²−1 ≠ y² mod 7</code>）与 inert format sections；16/16 目标通过 I/O 等价测试</td><td>README.md §<i>How BLA Works</i></td></tr>
+<tr><td>攻击者成本建模：内置 Opus/Sonnet/o3 定价、上下文窗口、MCP 往返秒数，估算 token 放大与成本</td><td><code>src/core/token-estimator.ts</code></td></tr>
+<tr><td>工程护栏：manifest 签名/验证、发布暴露检查、lane-independence / seal-commitment / wasm-param-carrier lint、SARIF；Vite/Rollup/Webpack/esbuild 插件</td><td><code>src/core/{manifest-signing,manifest-verify,release-exposure,sarif}.ts</code>；<code>src/bundler/</code></td></tr>
+</table>
+</section>
+
+<section id="matrix">
+<h2>8 · 横向能力矩阵</h2>
+<table>
+<tr><th>维度</th><th>rea</th><th>craft</th><th>rust</th><th>safe</th><th>fast</th><th>analyzer</th><th>bla</th></tr>
+<tr><td>MCP Server</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>CLI 独立可用</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+<tr><td>Agent Skill / Plugin</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td></tr>
+<tr><td>本地分析不上传</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>证据链 / 可解释输出</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="part">部分</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>行为等价验证</td><td class="part">案例级</td><td class="yes">✓</td><td class="yes">✓ gate</td><td class="no">—</td><td class="yes">✓ 重放</td><td class="no">—</td><td class="yes">✓ I/O</td></tr>
+<tr><td>可逆 / 回滚</td><td class="yes">备份配置</td><td class="yes">审批门</td><td class="yes">enable</td><td class="yes">baseline</td><td class="yes">enable</td><td class="no">—</td><td class="yes">restore</td></tr>
+<tr><td>流量 / 协议层</td><td class="part">PCAP</td><td class="part">网站</td><td class="part">HTTP</td><td class="no">—</td><td class="no">—</td><td class="yes">核心</td><td class="part">CDP 防护</td></tr>
+<tr><td>性能剖析</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td><td class="yes">核心</td><td class="part">分析模式</td><td class="no">—</td></tr>
+<tr><td>安全防御</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">核心</td><td class="no">—</td><td class="part">审计模式</td><td class="yes">核心</td></tr>
+</table>
+</section>
+
+<section id="patterns">
+<h2>9 · 共同工程范式</h2>
+<div class="card"><span class="tag">01</span><b>MCP 优先，CLI 兜底。</b>七个项目全部提供 MCP Server，六个同时有独立 CLI/引擎入口；Agent 与人类共用同一发动机，避免能力分叉。</div>
+<div class="card"><span class="tag">02</span><b>证据不可省。</b><code>evidence://</code>、留存证据引用、录制回放、holdout 调用、verify/lint——「给结论必须给依据」是共同硬约束。</div>
+<div class="card"><span class="tag">03</span><b>可逆性设计。</b>备份配置、<code>consent_required</code>、<code>enable/disable</code>、<code>--restore</code>、baseline：凡改变用户系统/代码的操作都留退路。</div>
+<div class="card"><span class="tag">04</span><b>一对一语言矩阵。</b><code>rust-anything</code> 与 <code>fast-anything</code> 都为每种源语言配 <code>codegen_*</code> + <code>harness_*</code> / 后端模块，用显式枚举替代隐式兼容。</div>
+<div class="card"><span class="tag">05</span><b>攻防对偶。</b><code>rea</code> 与 <code>bla</code> 相互写进 README；<code>bla</code> 的 exhaustion 模块直接建模 REA 的资源预算与 token 放大，形成可度量对抗闭环。</div>
+</section>
+
+<section id="risks">
+<h2>10 · 风险与边界（选型前必读）</h2>
+<table>
+<tr><th>事项</th><th>说明</th></tr>
+<tr><td>许可证不一致</td><td><code>anything-analyzer</code> README badge 标 MIT，GitHub API license 为 Apache-2.0；<code>craft-anything</code> / <code>rust-anything</code> README 写 MIT OR Apache-2.0，API 归一为 Apache-2.0。以仓库 LICENSE 文件为准。</td></tr>
+<tr><td>成熟度差异</td><td><code>craft-anything</code> 自标 early alpha；<code>rea</code>/<code>bla</code>/<code>rust-anything</code> 2026-11-28 仍活跃，<code>anything-analyzer</code> 最近推送 2026-11-16。</td></tr>
+<tr><td>性能数字未复现</td><td>116×、0.03s、300×–2,800× token 放大均为项目方自述或建模结果，本次未执行任何基准。</td></tr>
+<tr><td>BLA 使用边界</td><td>仅用于保护自有知识产权与发布产物；<code>--apply</code> 会替换构建输出（不碰源码），上线前必须跑自己的测试。</td></tr>
+<tr><td>MITM 证书安全</td><td><code>anything-analyzer</code> 需安装根 CA（10 年有效期）到系统/手机信任链，仅应在受控设备与授权目标上使用。</td></tr>
+<tr><td>分析深度</td><td>本次为「显著能力」快速总览：证据取自 README、文件树与关键源码片段；未做完整六角度深挖（架构/演化/第一性原理/代码质量/技术栈）。</td></tr>
+</table>
+<pre><code data-lang="text">七项目能力全景
+├─ 理解与复刻：REA 通用逆向 / CraftAnything 复刻闭环 / AnythingAnalyzer 流量分析
+├─ Rust化与性能：RustAnything 整仓迁移 / FastAnything 热点加速
+├─ 防御与审计：SafeAnything 漏洞扫描 / BLA 反逆向加固
+└─ 共同范式：MCP 优先 / 证据可验证 / 操作可逆 / Agent Skill 集成</code></pre>
+</section>
+
+<footer>
+  报告：七个 Anything 系项目显著能力分析 · 采集日期 2026-11-28 · 数据来源 GitHub API 与仓库在线读取。<br>
+  同内容 Markdown 版本：<a href="capabilities-comparison.md">capabilities-comparison.md</a>
+</footer>
+</main>
+</div>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function highlight() {
+    var best = 0, idx = 0;
+    sections.forEach(function (s, i) {
+      if (!s) return;
+      var top = s.getBoundingClientRect().top;
+      if (top <= 160 && top > best) { best = top; idx = i; }
+    });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', highlight, { passive: true });
+  highlight();
+  var kws = /\b(README|src|crates|docs|MCP|CLI|Skill|enable|disable|gate|harden|restore|verify|consent_required|over_limit|Cmd|Check|Advisories|StreamableHTTPServerTransport|RecordedMcpCatalog|FAST_ANYTHING_DISABLE)\b/g;
+  document.querySelectorAll('pre code[data-lang]').forEach(function (el) {
+    var raw = el.textContent;
+    var esc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    el.innerHTML = esc.replace(kws, '<span class="kw">$1</span>');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# 部署生成物 / 本机环境
+env.bat
+mcp-config.json
+mcp-config.legacy.json
+pipeline/
+_CLEANUP_LOG.txt
+
+# 第三方大件（不进仓库，见 README「前置组件」）
+runtime/
+ghidra/
+IDA/
+jadx/
+npm-pkgs/
+tools/
+*.tgz
+*.zip
+*.jar
+
+# 系统 / 编辑器
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+.idea/
+*.log
+__pycache__/
+*.pyc
